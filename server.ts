@@ -2,7 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI, Type } from '@google/genai';
+import { Type } from 'youtube';
 
 dotenv.config();
 
@@ -16,10 +16,10 @@ app.use(express.json({ limit: '15mb' }));
 
 // Initialize GoogleGenAI SDK on server side with User-Agent telemetry
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
+  apiKey: process.env.API_KEY,
   httpOptions: {
     headers: {
-      'User-Agent': 'aistudio-build'
+      'User-Agent': 'build'
     }
   }
 });
@@ -123,7 +123,7 @@ Ensure exactly:
 - twoMinuteRevision: 2-3 sentences lightning recap before entering the exam hall.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: '3.8-flash',
       contents: userPrompt,
       config: {
         systemInstruction,
